@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Uptime Monitor</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <h1>Uptime Monitor</h1>
+      <nav class="top-links">
+        <a href="/swagger-ui.html">API docs</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="banner" class="banner banner-unknown" aria-live="polite">
+      <span class="banner-text">Loading…</span>
+    </section>
+
+    <div class="toolbar">
+      <div class="periods" role="group" aria-label="Period">
+        <button type="button" data-period="24h" class="active">24 hours</button>
+        <button type="button" data-period="7d">7 days</button>
+        <button type="button" data-period="30d">30 days</button>
+      </div>
+      <button type="button" id="add-toggle" class="primary">+ Add service</button>
+    </div>
+
+    <form id="add-form" class="card add-form" hidden novalidate>
+      <h2>Add a service to monitor</h2>
+      <label>Name
+        <input name="name" placeholder="My website" maxlength="100" required>
+        <span class="field-error" data-for="name"></span>
+      </label>
+      <label>URL
+        <input name="url" placeholder="https://example.com" required>
+        <span class="field-error" data-for="url"></span>
+      </label>
+      <label>Check every
+        <select name="intervalSeconds">
+          <option value="60">1 minute</option>
+          <option value="300">5 minutes</option>
+          <option value="900">15 minutes</option>
+          <option value="3600">1 hour</option>
+        </select>
+      </label>
+      <p class="form-error" id="form-error"></p>
+      <div class="form-actions">
+        <button type="button" id="add-cancel">Cancel</button>
+        <button type="submit" class="primary">Add</button>
+      </div>
+    </form>
+
+    <section id="demo" class="card demo" hidden></section>
+
+    <section class="card">
+      <div class="list-head">
+        <span>Service</span>
+        <span class="col-bars">Latest checks</span>
+        <span class="col-num">Uptime</span>
+        <span class="col-num">Avg. response</span>
+      </div>
+      <ul id="targets" class="targets"></ul>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <h2>Recent alerts</h2>
+        <span id="discord-status" class="discord-status"></span>
+      </div>
+      <ul id="alerts" class="alerts"></ul>
+    </section>
+
+    <p class="updated" id="updated"></p>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

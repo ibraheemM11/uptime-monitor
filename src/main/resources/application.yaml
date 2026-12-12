@@ -1,0 +1,41 @@
+spring:
+  application:
+    name: uptime-monitor
+  datasource:
+    # Local development defaults (see compose.yaml). Override with environment variables elsewhere.
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/uptime}
+    username: ${DB_USER:uptime}
+    password: ${DB_PASSWORD:uptime}
+  jpa:
+    open-in-view: false
+    hibernate:
+      # Flyway owns the schema. Hibernate only checks that the entities match it.
+      ddl-auto: validate
+
+server:
+  port: ${PORT:8090}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+monitor:
+  # Set to false to turn off the automatic checks (the tests do this).
+  scheduling-enabled: true
+  # How often the scheduler looks for targets that are due. Each target's own interval decides how often it is checked.
+  poll-interval: 10s
+  connect-timeout: 5s
+  read-timeout: 10s
+  user-agent: UptimeMonitor/0.1 (portfolio project)
+  # Check results older than this are deleted every night.
+  retention: 90d
+  # The demo service at /demo/health that can be switched off from the status page.
+  demo-enabled: true
+  alerts:
+    # Failed checks in a row before a DOWN alert is sent.
+    failure-threshold: 2
+    # Secret: never put the real URL in this file. Set the DISCORD_WEBHOOK_URL environment variable,
+    # or put it in config/application.yaml (ignored by Git), as described in the README.
+    discord-webhook-url: ${DISCORD_WEBHOOK_URL:}
